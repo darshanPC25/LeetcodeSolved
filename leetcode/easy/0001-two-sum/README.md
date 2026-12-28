@@ -13,7 +13,7 @@ You can return the answer in any order.
  
 
 Original
-Java
+C++
  **Example 1:** 
 
  **Input:** `nums = [2,7,11,15], target = 9`
@@ -59,24 +59,28 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 2 ms (beats 99.38%)  
-**Memory:** 46.7 MB (beats 25.08%)  
-**Submitted:** 2026-12-28T10:00:51.257Z  
+**Language:** C++  
+**Runtime:** 1 ms (beats 98.74%)  
+**Memory:** 14.7 MB (beats 55.09%)  
+**Submitted:** 2026-12-28T18:53:29.420Z  
 
-```java
+```cpp
 class Solution {
-    public int[] twoSum(int[] nums, int target) {
-        Map<Integer, Integer> map = new HashMap<>();
-        for(int i = 0; i < nums.length; i++){
-            if(map.containsKey(target - nums[i])){
-                return new int[]{map.get(target - nums[i]), i};
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+        unordered_map<int, int> pairIdx;
+
+        for (int i = 0; i < nums.size(); ++i) {
+            int num = nums[i];
+            if (pairIdx.find(target - num) != pairIdx.end()) {
+                return {i, pairIdx[target - num]};
             }
-            map.put(nums[i], i);
+            pairIdx[num] = i;
         }
-        return new int[]{-1,-1};
+
+        return {};        
     }
-}
+};
 ```
 
 ---
